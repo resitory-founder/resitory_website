@@ -1,0 +1,1017 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Resitory — Join the Waitlist</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ── Resitory Design Tokens ── */
+    :root {
+      --violet: #1E7BFF;
+      --violet-600: #1668DB;
+      --violet-700: #0F4FB0;
+      --violet-50: #E6F0FF;
+      --violet-100: #CFE0FF;
+      --midnight: #0A0630;
+      --linen: #F9EFE8;
+      --linen-deep: #F2E4D8;
+      --lavender: #98EDEB;
+      --lavender-soft: #C8F4F2;
+      --cool-grey: #A09FA3;
+      --bg: var(--linen);
+      --surface: #FFFFFF;
+      --ink: var(--midnight);
+      --ink-muted: #4A4768;
+      --ink-subtle: #6E6B85;
+      --border: rgba(10, 6, 48, 0.08);
+      --border-strong: rgba(10, 6, 48, 0.16);
+      --accent: var(--violet);
+      --shadow-sm: 0 1px 2px rgba(10,6,48,0.06), 0 1px 3px rgba(10,6,48,0.04);
+      --shadow-md: 0 8px 24px -8px rgba(10,6,48,0.12), 0 2px 6px rgba(10,6,48,0.05);
+      --shadow-lg: 0 24px 60px -20px rgba(10,6,48,0.22), 0 8px 24px -12px rgba(10,6,48,0.12);
+      --shadow-xl: 0 40px 80px -30px rgba(30,123,255,0.28), 0 16px 40px -16px rgba(10,6,48,0.16);
+      --font-display: "Bricolage Grotesque", "Inter", system-ui, sans-serif;
+      --font-body: "Inter", system-ui, sans-serif;
+      --r-xs: 8px; --r-sm: 12px; --r-md: 16px; --r-lg: 24px; --r-xl: 32px; --r-pill: 999px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #07041F;
+      --surface: #15103D;
+      --ink: #F4F1FF;
+      --ink-muted: #C9C3E8;
+      --ink-subtle: #8E88B0;
+      --border: rgba(255,255,255,0.08);
+      --border-strong: rgba(255,255,255,0.16);
+      --linen: #15103D;
+      --linen-deep: #1B1648;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--bg);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3 {
+      font-family: var(--font-display);
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      text-wrap: balance;
+    }
+    p { text-wrap: pretty; }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; }
+
+    /* ── Background orbs ── */
+    .bg-orbs {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.55;
+    }
+    .orb-1 {
+      width: 700px; height: 700px;
+      top: -200px; left: -180px;
+      background: radial-gradient(circle, rgba(30,123,255,0.22) 0%, transparent 70%);
+    }
+    .orb-2 {
+      width: 600px; height: 600px;
+      top: -100px; right: -200px;
+      background: radial-gradient(circle, rgba(152,237,235,0.28) 0%, transparent 70%);
+    }
+    .orb-3 {
+      width: 400px; height: 400px;
+      bottom: 10%; right: 10%;
+      background: radial-gradient(circle, rgba(30,123,255,0.12) 0%, transparent 70%);
+      opacity: 0.4;
+    }
+    [data-theme="dark"] .orb { opacity: 0.4; }
+
+    /* ── Page shell ── */
+    .page {
+      position: relative;
+      z-index: 1;
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 100dvh;
+    }
+
+    /* ── Left pane ── */
+    .pane-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 80px 72px 80px 80px;
+      gap: 0;
+    }
+
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 22px;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      margin-bottom: 64px;
+    }
+    .logomark { color: var(--violet); display: inline-block; }
+    .logomark svg { display: block; }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-pill);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--violet);
+      margin-bottom: 28px;
+      width: fit-content;
+    }
+    [data-theme="dark"] .eyebrow { color: var(--lavender); }
+
+    .eyebrow-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+      animation: pulse 2s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(0.8); }
+    }
+
+    .hero-title {
+      font-size: clamp(44px, 5.5vw, 72px);
+      letter-spacing: -0.035em;
+      line-height: 1.02;
+      margin-bottom: 20px;
+    }
+    .hero-title .accent {
+      background: linear-gradient(135deg, var(--violet) 0%, var(--lavender) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      font-style: italic;
+    }
+
+    .hero-sub {
+      font-size: 17px;
+      color: var(--ink-muted);
+      line-height: 1.6;
+      max-width: 440px;
+      margin-bottom: 40px;
+    }
+
+    /* ── Email form ── */
+    .waitlist-form {
+      display: flex;
+      gap: 0;
+      max-width: 440px;
+      margin-bottom: 24px;
+      position: relative;
+    }
+    .waitlist-input {
+      flex: 1;
+      height: 52px;
+      padding: 0 120px 0 20px;
+      border-radius: var(--r-pill);
+      border: 1.5px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 15px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .waitlist-input::placeholder { color: var(--ink-subtle); }
+    .waitlist-input:focus {
+      border-color: var(--violet);
+      box-shadow: 0 0 0 3px rgba(30,123,255,0.12);
+    }
+    [data-theme="dark"] .waitlist-input { background: rgba(255,255,255,0.06); }
+    .waitlist-btn {
+      position: absolute;
+      right: 5px;
+      top: 50%;
+      transform: translateY(-50%);
+      height: 42px;
+      padding: 0 20px;
+      border-radius: var(--r-pill);
+      background: var(--violet);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 600;
+      font-family: var(--font-body);
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+      box-shadow: 0 6px 16px -4px rgba(30,123,255,0.55);
+      white-space: nowrap;
+    }
+    .waitlist-btn:hover {
+      background: var(--violet-600);
+      transform: translateY(calc(-50% - 1px));
+      box-shadow: 0 10px 20px -4px rgba(30,123,255,0.65);
+    }
+    .waitlist-btn:active { transform: translateY(calc(-50% + 1px)); }
+    .btn-arrow {
+      width: 16px; height: 16px;
+      transition: transform 0.2s;
+    }
+    .waitlist-btn:hover .btn-arrow { transform: translateX(2px); }
+
+    /* ── Success state ── */
+    .success-msg {
+      display: none;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 20px;
+      background: oklch(0.97 0.03 145);
+      border: 1px solid oklch(0.88 0.08 145);
+      border-radius: var(--r-pill);
+      font-size: 14px;
+      font-weight: 500;
+      color: oklch(0.35 0.1 145);
+      max-width: 440px;
+      margin-bottom: 24px;
+      animation: fadeUp 0.4s ease both;
+    }
+    [data-theme="dark"] .success-msg {
+      background: rgba(152,237,235,0.12);
+      border-color: rgba(152,237,235,0.3);
+      color: var(--lavender);
+    }
+    .success-msg.show { display: flex; }
+    .check-circle {
+      width: 20px; height: 20px;
+      border-radius: 50%;
+      background: oklch(0.55 0.15 145);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    [data-theme="dark"] .check-circle { background: var(--lavender); }
+    .check-circle svg { color: white; }
+    [data-theme="dark"] .check-circle svg { color: var(--midnight); }
+
+    /* ── Social proof row ── */
+    .social-proof {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .avatars {
+      display: flex;
+    }
+    .avatar {
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      border: 2.5px solid var(--bg);
+      overflow: hidden;
+      margin-left: -8px;
+      background: var(--linen-deep);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      flex-shrink: 0;
+    }
+    .avatar:first-child { margin-left: 0; }
+    .avatar svg { width: 18px; height: 18px; color: var(--ink-subtle); }
+
+    .social-text {
+      font-size: 13.5px;
+      color: var(--ink-muted);
+    }
+    .social-text strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    /* ── Feature chips ── */
+    .feature-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 48px;
+      padding-top: 36px;
+      border-top: 1px dashed var(--border-strong);
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-pill);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      box-shadow: var(--shadow-sm);
+    }
+    .chip svg { width: 14px; height: 14px; color: var(--violet); flex-shrink: 0; }
+    [data-theme="dark"] .chip svg { color: var(--lavender); }
+
+    /* ── Right pane ── */
+    .pane-right {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 80px 60px 48px;
+      position: relative;
+    }
+
+    /* ── App mockup card ── */
+    .mockup-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 420px;
+    }
+
+    .mockup-phone {
+      background: var(--midnight);
+      border-radius: 44px;
+      padding: 14px;
+      box-shadow: var(--shadow-xl), inset 0 0 0 1px rgba(255,255,255,0.06);
+      transform: perspective(1000px) rotateY(-8deg) rotateX(4deg);
+      transform-style: preserve-3d;
+      transition: transform 0.6s ease;
+      animation: floatPhone 6s ease-in-out infinite;
+    }
+    .mockup-phone:hover {
+      transform: perspective(1000px) rotateY(-3deg) rotateX(2deg);
+    }
+    @keyframes floatPhone {
+      0%, 100% { transform: perspective(1000px) rotateY(-8deg) rotateX(4deg) translateY(0px); }
+      50% { transform: perspective(1000px) rotateY(-8deg) rotateX(4deg) translateY(-10px); }
+    }
+
+    .phone-notch {
+      width: 100px; height: 28px;
+      background: #000;
+      border-radius: 20px;
+      margin: 0 auto 12px;
+    }
+
+    .phone-screen {
+      background: #F9EFE8;
+      border-radius: 32px;
+      overflow: hidden;
+      aspect-ratio: 9/19;
+    }
+    [data-theme="dark"] .phone-screen { background: #0D0828; }
+
+    /* ── App UI inside phone ── */
+    .app-ui {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+    .app-topbar {
+      background: #fff;
+      padding: 16px 18px 12px;
+      border-bottom: 1px solid rgba(10,6,48,0.07);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    [data-theme="dark"] .app-topbar { background: #15103D; border-color: rgba(255,255,255,0.07); }
+    .app-topbar-logo {
+      display: flex; align-items: center; gap: 6px;
+      font-family: var(--font-display);
+      font-weight: 600; font-size: 14px; color: var(--midnight);
+      letter-spacing: -0.02em;
+    }
+    [data-theme="dark"] .app-topbar-logo { color: #F4F1FF; }
+    .app-topbar-logo span { color: var(--violet); }
+
+    .app-greeting {
+      padding: 18px 18px 10px;
+      font-family: var(--font-display);
+      font-size: 18px; font-weight: 600;
+      color: var(--midnight);
+      letter-spacing: -0.02em;
+    }
+    [data-theme="dark"] .app-greeting { color: #F4F1FF; }
+
+    .app-card {
+      margin: 0 14px 12px;
+      background: var(--violet);
+      border-radius: 18px;
+      padding: 18px;
+      color: white;
+      position: relative;
+      overflow: hidden;
+    }
+    .app-card-label { font-size: 11px; font-weight: 600; opacity: 0.7; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 4px; }
+    .app-card-value { font-family: var(--font-display); font-size: 28px; font-weight: 600; letter-spacing: -0.03em; }
+    .app-card-sub { font-size: 11px; opacity: 0.75; margin-top: 2px; }
+    .app-card-glow {
+      position: absolute;
+      top: -30px; right: -30px;
+      width: 120px; height: 120px;
+      border-radius: 50%;
+      background: rgba(152,237,235,0.3);
+      filter: blur(30px);
+    }
+    .app-card-trend {
+      position: absolute;
+      bottom: 14px; right: 14px;
+      display: flex; align-items: center; gap: 4px;
+      background: rgba(255,255,255,0.2);
+      border-radius: 20px;
+      padding: 4px 10px;
+      font-size: 11px; font-weight: 600;
+    }
+
+    .app-section-title {
+      padding: 4px 18px 8px;
+      font-size: 12px; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.07em;
+      color: var(--ink-subtle);
+    }
+
+    .app-row {
+      display: flex; align-items: center; gap: 10px;
+      padding: 10px 18px;
+    }
+    .app-row-icon {
+      width: 34px; height: 34px;
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .app-row-icon svg { width: 16px; height: 16px; }
+    .app-row-body { flex: 1; min-width: 0; }
+    .app-row-name { font-size: 13px; font-weight: 500; color: var(--midnight); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    [data-theme="dark"] .app-row-name { color: #F4F1FF; }
+    .app-row-cat { font-size: 11px; color: var(--ink-subtle); }
+    .app-row-amt { font-size: 13px; font-weight: 600; color: var(--midnight); white-space: nowrap; }
+    [data-theme="dark"] .app-row-amt { color: #F4F1FF; }
+
+    .app-bar-section {
+      padding: 10px 18px 16px;
+      flex: 1;
+    }
+    .bar-row {
+      display: flex; align-items: center; gap: 8px;
+      margin-bottom: 8px;
+    }
+    .bar-label { font-size: 11px; color: var(--ink-subtle); width: 64px; flex-shrink: 0; }
+    .bar-track {
+      flex: 1;
+      height: 6px;
+      background: rgba(10,6,48,0.07);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    [data-theme="dark"] .bar-track { background: rgba(255,255,255,0.08); }
+    .bar-fill {
+      height: 100%; border-radius: 10px;
+      transition: width 1.4s cubic-bezier(0.16,1,0.3,1);
+    }
+    .bar-amt { font-size: 11px; font-weight: 500; color: var(--ink-muted); white-space: nowrap; }
+
+    /* ── Floating badge ── */
+    .floating-badge {
+      position: absolute;
+      right: -24px;
+      top: 30%;
+      background: var(--surface);
+      border-radius: var(--r-md);
+      padding: 12px 16px;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 170px;
+      animation: floatBadge 5s ease-in-out infinite;
+    }
+    @keyframes floatBadge {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .badge-icon {
+      width: 36px; height: 36px;
+      background: var(--violet-50);
+      border-radius: var(--r-sm);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      color: var(--violet);
+    }
+    .badge-icon svg { width: 18px; height: 18px; }
+    [data-theme="dark"] .badge-icon { background: rgba(30,123,255,0.15); }
+    .badge-title { font-size: 12px; font-weight: 600; color: var(--ink); }
+    .badge-sub { font-size: 11px; color: var(--ink-subtle); }
+
+    .floating-badge-2 {
+      position: absolute;
+      left: -20px;
+      bottom: 18%;
+      background: var(--surface);
+      border-radius: var(--r-md);
+      padding: 10px 14px;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      animation: floatBadge2 7s ease-in-out infinite;
+    }
+    @keyframes floatBadge2 {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(7px); }
+    }
+    .badge2-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: oklch(0.65 0.18 145);
+      flex-shrink: 0;
+    }
+    .badge2-text { font-size: 12px; font-weight: 500; color: var(--ink); }
+    .badge2-text span { color: var(--violet); font-weight: 600; }
+
+    /* ── Nav (minimal) ── */
+    .site-nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 40px;
+      height: 68px;
+      backdrop-filter: saturate(180%) blur(14px);
+      -webkit-backdrop-filter: saturate(180%) blur(14px);
+      background: color-mix(in srgb, var(--bg) 80%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-right {
+      display: flex; align-items: center; gap: 8px;
+    }
+    .theme-toggle {
+      display: flex;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-pill);
+      padding: 3px;
+      gap: 2px;
+    }
+    .theme-toggle button {
+      width: 32px; height: 32px;
+      border-radius: var(--r-pill);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--ink-subtle);
+      transition: background 0.15s, color 0.15s;
+    }
+    .theme-toggle button svg { width: 15px; height: 15px; }
+    .theme-toggle button.active { background: var(--bg); color: var(--ink); box-shadow: var(--shadow-sm); }
+    .nav-back {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 14px; font-weight: 500; color: var(--ink-muted);
+      padding: 7px 14px;
+      border-radius: var(--r-pill);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      transition: color 0.15s, background 0.15s;
+    }
+    .nav-back:hover { color: var(--ink); background: var(--linen-deep); }
+    .nav-back svg { width: 14px; height: 14px; }
+
+    /* ── Responsive ── */
+    @media (max-width: 960px) {
+      .page { grid-template-columns: 1fr; }
+      .pane-right { display: none; }
+      .pane-left { padding: 100px 32px 80px; align-items: center; text-align: center; }
+      .eyebrow { margin: 0 auto 28px; }
+      .hero-sub { margin-left: auto; margin-right: auto; }
+      .waitlist-form { max-width: 100%; }
+      .social-proof { justify-content: center; }
+      .feature-chips { justify-content: center; }
+      .logo { margin-bottom: 48px; }
+    }
+
+    /* ── Animations ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .fade-1 { animation: fadeUp 0.55s 0.05s ease both; }
+    .fade-2 { animation: fadeUp 0.55s 0.15s ease both; }
+    .fade-3 { animation: fadeUp 0.55s 0.25s ease both; }
+    .fade-4 { animation: fadeUp 0.55s 0.35s ease both; }
+    .fade-5 { animation: fadeUp 0.55s 0.45s ease both; }
+    .fade-6 { animation: fadeUp 0.55s 0.55s ease both; }
+
+    /* ── Footer bar ── */
+    .footer-bar {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      z-index: 40;
+      padding: 14px 40px;
+      background: color-mix(in srgb, var(--bg) 85%, transparent);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+    }
+    .footer-bar a {
+      font-size: 13px; color: var(--ink-subtle);
+      transition: color 0.15s;
+    }
+    .footer-bar a:hover { color: var(--ink); }
+    .footer-bar-sep { width: 3px; height: 3px; border-radius: 50%; background: var(--border-strong); }
+  </style>
+</head>
+<body>
+
+  <!-- Nav -->
+  <nav class="site-nav">
+    <a class="logo" href="Resitory Website.html" aria-label="Resitory">
+      <span class="logomark">
+        <svg width="22" height="22" viewBox="0 0 1473.1 1473.1" fill="currentColor">
+          <path d="M915.78 0l557.3 0 0 503.83 -746.86 0c-122.31,0 -222.39,100.07 -222.39,222.39l0 746.86 -503.83 0 0 -557.3 915.78 -915.78zm186.02 730.51c205.05,0 371.28,166.23 371.28,371.28 0,205.05 -166.23,371.28 -371.28,371.28 -205.05,0 -371.28,-166.23 -371.28,-371.28 0,-205.05 166.23,-371.28 371.28,-371.28z"/>
+        </svg>
+      </span>
+      Resitory
+    </a>
+    <div class="nav-right">
+      <div class="theme-toggle" id="themeToggle">
+        <button class="active" id="btnLight" aria-label="Light mode" title="Light mode">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+          </svg>
+        </button>
+        <button id="btnDark" aria-label="Dark mode" title="Dark mode">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+
+    </div>
+  </nav>
+
+  <!-- Background orbs -->
+  <div class="bg-orbs" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <!-- Main layout -->
+  <div class="page">
+
+    <!-- LEFT: Copy + form -->
+    <div class="pane-left">
+      <div>
+
+        <div class="eyebrow fade-1">
+          <span class="eyebrow-dot"></span>
+          Coming soon
+        </div>
+
+        <h1 class="hero-title fade-2">
+          Never lose a<br/>
+          receipt <span class="accent">again.</span>
+        </h1>
+
+        <p class="hero-sub fade-3">
+          Resitory uses AI to capture, categorise, and organise your receipts for Malaysian e-Filing — automatically. Sign up to get early access and a free Pro upgrade when we launch.
+        </p>
+
+        <!-- Form -->
+        <form class="waitlist-form fade-4" id="waitlistForm" onsubmit="handleSubmit(event)">
+          <input
+            class="waitlist-input"
+            type="email"
+            id="emailInput"
+            placeholder="you@example.com"
+            autocomplete="email"
+            required
+          />
+          <button class="waitlist-btn" type="submit">
+            Join waitlist
+            <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </button>
+        </form>
+
+        <!-- Success message -->
+        <div class="success-msg fade-4" id="successMsg">
+          <div class="check-circle">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+          </div>
+          You're on the list! We'll notify you at launch — expect a free Pro month. 🎉
+        </div>
+
+        <!-- Social proof -->
+        <div class="social-proof fade-5">
+          <div class="avatars">
+            <!-- Avatar 1 -->
+            <div class="avatar" style="background: #E6F0FF;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#1E7BFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+            </div>
+            <!-- Avatar 2 -->
+            <div class="avatar" style="background: #C8F4F2;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#0F4FB0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+            </div>
+            <!-- Avatar 3 -->
+            <div class="avatar" style="background: #F2E4D8;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#4A4768" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+            </div>
+          </div>
+          <p class="social-text"><strong>2,400+ Malaysians</strong> already on the waitlist</p>
+        </div>
+
+        <!-- Feature chips -->
+        <div class="feature-chips fade-6">
+          <div class="chip">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            Free forever plan*
+          </div>
+          <div class="chip">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            LHDN Compliant
+          </div>
+          <div class="chip">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            Built by Accountants
+          </div>
+          <div class="chip">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            No credit card
+          </div>
+        </div>
+
+        <p style="margin-top:20px; font-size:11px; color:var(--ink-subtle);">* Terms and conditions apply.</p>
+
+      </div>
+    </div>
+
+    <!-- RIGHT: Phone mockup -->
+    <div class="pane-right">
+      <div class="mockup-wrap">
+
+        <!-- Phone -->
+        <div class="mockup-phone" id="phoneMockup">
+          <div class="phone-notch"></div>
+          <div class="phone-screen">
+            <div class="app-ui">
+
+              <!-- Topbar -->
+              <div class="app-topbar">
+                <div class="app-topbar-logo">
+                  <span>
+                    <svg width="16" height="16" viewBox="0 0 1473.1 1473.1" fill="currentColor">
+                      <path d="M915.78 0l557.3 0 0 503.83 -746.86 0c-122.31,0 -222.39,100.07 -222.39,222.39l0 746.86 -503.83 0 0 -557.3 915.78 -915.78zm186.02 730.51c205.05,0 371.28,166.23 371.28,371.28 0,205.05 -166.23,371.28 -371.28,371.28 -205.05,0 -371.28,-166.23 -371.28,-371.28 0,-205.05 166.23,-371.28 371.28,-371.28z"/>
+                    </svg>
+                  </span>
+                  Resitory
+                </div>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#A09FA3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+              </div>
+
+              <!-- Greeting -->
+              <div class="app-greeting">Good morning, Ayu 👋</div>
+
+              <!-- Balance card -->
+              <div class="app-card">
+                <div class="app-card-glow"></div>
+                <div class="app-card-label">Total reliefs tracked</div>
+                <div class="app-card-value">RM 9,285</div>
+                <div class="app-card-sub">YA 2026 · 34 receipts captured</div>
+                <div class="app-card-trend">
+                  <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+                  +RM 285 this week
+                </div>
+              </div>
+
+              <!-- Relief section -->
+              <div class="app-section-title">Relief tracker</div>
+
+              <div class="app-bar-section">
+                <div class="bar-row">
+                  <div class="bar-label" style="font-size:10px;">Education</div>
+                  <div class="bar-track">
+                    <div class="bar-fill" id="bar1" style="width:0%; background: var(--violet);"></div>
+                  </div>
+                  <div class="bar-amt">RM 4,485</div>
+                </div>
+                <div class="bar-row">
+                  <div class="bar-label" style="font-size:10px;">Medical</div>
+                  <div class="bar-track">
+                    <div class="bar-fill" id="bar2" style="width:0%; background: var(--lavender);"></div>
+                  </div>
+                  <div class="bar-amt" style="color: var(--violet-700);">RM 2,300</div>
+                </div>
+                <div class="bar-row">
+                  <div class="bar-label" style="font-size:10px;">Lifestyle</div>
+                  <div class="bar-track">
+                    <div class="bar-fill" id="bar3" style="width:0%; background: var(--midnight);"></div>
+                  </div>
+                  <div class="bar-amt">RM 2,500</div>
+                </div>
+              </div>
+
+              <!-- Recent receipts -->
+              <div class="app-section-title">Recent receipts</div>
+
+              <div class="app-row">
+                <div class="app-row-icon" style="background:#E6F0FF;">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="#1E7BFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                </div>
+                <div class="app-row-body">
+                  <div class="app-row-name">Popular Bookstore</div>
+                  <div class="app-row-cat">Education · Today</div>
+                </div>
+                <div class="app-row-amt">RM 285</div>
+              </div>
+
+              <div class="app-row">
+                <div class="app-row-icon" style="background:#C8F4F2;">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="#0F4FB0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+                </div>
+                <div class="app-row-body">
+                  <div class="app-row-name">Klinik Mediviron</div>
+                  <div class="app-row-cat">Medical · Yesterday</div>
+                </div>
+                <div class="app-row-amt">RM 120</div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+        <!-- Floating badge 1: streak -->
+        <div class="floating-badge">
+          <div class="badge-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </div>
+          <div>
+            <div class="badge-title">12-day streak 🔥</div>
+            <div class="badge-sub">Keep snapping!</div>
+          </div>
+        </div>
+
+        <!-- Floating badge 2: LHDN -->
+        <div class="floating-badge-2">
+          <div class="badge2-dot"></div>
+          <div class="badge2-text">e-Filing <span>ready</span></div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Footer bar -->
+  <footer class="footer-bar">
+    <a href="#">Privacy</a>
+    <div class="footer-bar-sep"></div>
+    <a href="#">Terms</a>
+    <div class="footer-bar-sep"></div>
+    <a href="#">Contact</a>
+    <div class="footer-bar-sep"></div>
+    <span style="font-size:13px; color: var(--ink-subtle);">© 2026 Resitory</span>
+  </footer>
+
+  <script>
+    // ── Theme toggle ──
+    const html = document.documentElement;
+    const btnLight = document.getElementById('btnLight');
+    const btnDark = document.getElementById('btnDark');
+
+    const savedTheme = localStorage.getItem('resitory-theme') || 'light';
+    setTheme(savedTheme);
+
+    btnLight.addEventListener('click', () => setTheme('light'));
+    btnDark.addEventListener('click', () => setTheme('dark'));
+
+    function setTheme(t) {
+      html.setAttribute('data-theme', t);
+      localStorage.setItem('resitory-theme', t);
+      btnLight.classList.toggle('active', t === 'light');
+      btnDark.classList.toggle('active', t === 'dark');
+    }
+
+    // ── Waitlist form ──
+    function handleSubmit(e) {
+      e.preventDefault();
+      const email = document.getElementById('emailInput').value;
+      if (!email) return;
+
+      const form = document.getElementById('waitlistForm');
+      const success = document.getElementById('successMsg');
+
+      // Animate out form
+      form.style.opacity = '0';
+      form.style.transform = 'translateY(-8px)';
+      form.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
+
+      setTimeout(() => {
+        form.style.display = 'none';
+        success.classList.add('show');
+      }, 280);
+    }
+
+    // ── Animate bars on load ──
+    setTimeout(() => {
+      document.getElementById('bar1').style.width = '64%';
+      document.getElementById('bar2').style.width = '23%';
+      document.getElementById('bar3').style.width = '100%';
+    }, 600);
+
+    // ── Tweaks protocol ──
+    window.addEventListener('message', (e) => {
+      if (e.data?.type === '__activate_edit_mode') {
+        document.getElementById('tweakPanel').style.display = 'flex';
+      }
+      if (e.data?.type === '__deactivate_edit_mode') {
+        document.getElementById('tweakPanel').style.display = 'none';
+      }
+    });
+    window.parent.postMessage({ type: '__edit_mode_available' }, '*');
+  </script>
+
+  <!-- Minimal tweaks panel -->
+  <div id="tweakPanel" style="display:none; position:fixed; bottom:80px; right:20px; z-index:200; background:var(--surface); border:1px solid var(--border); border-radius:var(--r-lg); padding:20px 24px; box-shadow:var(--shadow-lg); flex-direction:column; gap:16px; min-width:220px;">
+    <div style="display:flex; align-items:center; justify-content:space-between;">
+      <span style="font-weight:600; font-size:14px; font-family:var(--font-display); letter-spacing:-0.02em;">Tweaks</span>
+      <button onclick="document.getElementById('tweakPanel').style.display='none'; window.parent.postMessage({type:'__edit_mode_dismissed'},'*')" style="width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--ink-subtle);background:var(--bg);">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+
+    <div style="display:flex; flex-direction:column; gap:10px;">
+      <div style="font-size:12px; font-weight:600; text-transform:uppercase; letter-spacing:0.07em; color:var(--ink-subtle);">Waitlist count</div>
+      <div style="display:flex; gap:6px; flex-wrap:wrap;">
+        <button onclick="setCount('2,400+')" style="padding:6px 12px; border-radius:var(--r-pill); font-size:13px; border:1px solid var(--border); background:var(--bg); color:var(--ink); cursor:pointer;">2,400+</button>
+        <button onclick="setCount('5,000+')" style="padding:6px 12px; border-radius:var(--r-pill); font-size:13px; border:1px solid var(--border); background:var(--bg); color:var(--ink); cursor:pointer;">5,000+</button>
+        <button onclick="setCount('10,000+')" style="padding:6px 12px; border-radius:var(--r-pill); font-size:13px; border:1px solid var(--border); background:var(--bg); color:var(--ink); cursor:pointer;">10,000+</button>
+      </div>
+
+      <div style="font-size:12px; font-weight:600; text-transform:uppercase; letter-spacing:0.07em; color:var(--ink-subtle); margin-top:6px;">Eyebrow label</div>
+      <div style="display:flex; gap:6px; flex-wrap:wrap;">
+        <button onclick="setEyebrow('Coming soon')" style="padding:6px 12px; border-radius:var(--r-pill); font-size:13px; border:1px solid var(--border); background:var(--bg); color:var(--ink); cursor:pointer;">Coming soon</button>
+        <button onclick="setEyebrow('Early access')" style="padding:6px 12px; border-radius:var(--r-pill); font-size:13px; border:1px solid var(--border); background:var(--bg); color:var(--ink); cursor:pointer;">Early access</button>
+        <button onclick="setEyebrow('Beta launching')" style="padding:6px 12px; border-radius:var(--r-pill); font-size:13px; border:1px solid var(--border); background:var(--bg); color:var(--ink); cursor:pointer;">Beta launching</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function setCount(val) {
+      document.querySelector('.social-text').innerHTML = '<strong>' + val + ' Malaysians</strong> already on the waitlist';
+    }
+    function setEyebrow(val) {
+      const eyebrow = document.querySelector('.eyebrow');
+      eyebrow.innerHTML = '<span class="eyebrow-dot"></span>' + val;
+    }
+  </script>
+
+</body>
+</html>
